@@ -1,0 +1,76 @@
+### Health check
+GET http://localhost:4000/api/health
+
+### Register a new customer
+POST http://localhost:4000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Ramirez",
+  "email": "jane@example.com",
+  "password": "supersecret1"
+}
+
+### Login as the seeded admin
+# @name login
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fieldgoods.com",
+  "password": "admin1234"
+}
+
+### Get current user (paste the token from the login response above)
+GET http://localhost:4000/api/auth/me
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### List products with filtering, sorting, and pagination
+GET http://localhost:4000/api/products?category=Bags&sort=price_asc&page=1&limit=5
+
+### Create a product (admin token required)
+POST http://localhost:4000/api/products
+Authorization: Bearer PASTE_ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "name": "Insulated Steel Bottle",
+  "category": "Camp Goods",
+  "price": 38,
+  "stock": 60,
+  "rating": 4.6,
+  "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80",
+  "description": "Double-walled steel bottle that keeps drinks cold for 24 hours."
+}
+
+### Place an order (customer token required, use a real product id from the list above)
+POST http://localhost:4000/api/orders
+Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "lines": [{ "productId": "PASTE_PRODUCT_ID_HERE", "quantity": 2 }],
+  "shippingAddress": {
+    "fullName": "Jane Ramirez",
+    "address": "500 Market St",
+    "city": "San Francisco",
+    "zip": "94105"
+  }
+}
+
+### View my orders
+GET http://localhost:4000/api/orders/me
+Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
+
+### Admin: view all orders
+GET http://localhost:4000/api/orders
+Authorization: Bearer PASTE_ADMIN_TOKEN_HERE
+
+### Admin: update order status
+PATCH http://localhost:4000/api/orders/PASTE_ORDER_ID_HERE/status
+Authorization: Bearer PASTE_ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "status": "shipped"
+}
