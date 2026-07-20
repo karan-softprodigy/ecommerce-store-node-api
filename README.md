@@ -3,7 +3,7 @@
 A production-style REST API built with Express and TypeScript: JWT authentication with
 role-based access control, a product catalog with filtering/sorting/pagination, and an
 order flow with stock validation — backed by a layered, in-memory data store. Written to
-pair with the `ecommerce-store` React frontend in this same portfolio, but usable
+pair with the `ecommerce-store` React frontend, but usable
 standalone.
 
 ## Tech stack
